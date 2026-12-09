@@ -1,0 +1,23 @@
+# Сборка .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Публикация
+publish/
+out/
+
+# Локальные данные и журналы приложения
+data.json
+*.corrupt-*.json
+error.log
+
+# Прочее
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

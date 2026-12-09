@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ConfectionerySystem</RootNamespace>
+    <AssemblyName>ConfectionerySystem</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>Мадлен — система учёта кондитерской</Product>
+    <Description>Курсовой проект: WPF-приложение для учёта клиентов, рецептур, заказов, ингредиентного склада и курьеров.</Description>
+  </PropertyGroup>
+
+</Project>
