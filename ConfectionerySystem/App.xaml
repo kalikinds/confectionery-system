@@ -1,9 +1,16 @@
 ﻿<Application x:Class="ConfectionerySystem.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:ConfectionerySystem.Converters">
     <Application.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries />
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <conv:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
+            <conv:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVisibility" />
+            <conv:StatusToBrushConverter x:Key="StatusBrush" />
+            <conv:StatusToLightBrushConverter x:Key="StatusLightBrush" />
+            <conv:StockStateToBrushConverter x:Key="StockStateBrush" />
+            <conv:StockStateToLightBrushConverter x:Key="StockStateLightBrush" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
