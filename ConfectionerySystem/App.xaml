@@ -4,6 +4,9 @@
              xmlns:conv="clr-namespace:ConfectionerySystem.Converters">
     <Application.Resources>
         <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
             <conv:BoolToVisibilityConverter x:Key="BoolToVisibility" />
             <conv:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
             <conv:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVisibility" />
