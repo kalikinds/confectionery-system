@@ -1,0 +1,86 @@
+<Window x:Class="ConfectionerySystem.Views.Dialogs.StockAdjustWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogWindowStyle}"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Title="{Binding Title}"
+        Width="500"
+        Height="560"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="24,20,24,10">
+            <TextBlock Text="{Binding Title}" FontSize="23" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock Text="{Binding Subtitle}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,4,24,8">
+                <Border Style="{StaticResource SubtleCardBorder}" Padding="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Текущий остаток" Style="{StaticResource CaptionText}"/>
+                            <TextBlock Text="{Binding CurrentStockText}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="Операция" Style="{StaticResource FieldLabel}" Margin="0,16,0,6"/>
+                <ComboBox ItemsSource="{Binding OperationOptions}" SelectedItem="{Binding SelectedOperation}"/>
+
+                <TextBlock Text="Количество" Style="{StaticResource FieldLabel}" Margin="0,16,0,6"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Unit}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </Grid>
+
+                <Border Background="{StaticResource SurfaceAltBrush}" CornerRadius="12" Padding="16" Margin="0,18,0,0">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="Станет после операции" Style="{StaticResource CaptionText}"/>
+                            <TextBlock Text="Остаток на складе" Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ResultText}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="22" FontWeight="Bold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsResultNegative}" Value="True">
+                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource DangerLightBrush}" CornerRadius="10" Padding="12" Margin="0,14,0,0"
+                        Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource DangerBrush}" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceAltBrush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SecondaryButton}" Content="Отмена" IsCancel="True" MinWidth="100" Margin="0,0,10,0"/>
+                <Button Style="{StaticResource PrimaryButton}" Content="{Binding SaveButtonText}" IsDefault="True" Click="Save_Click" MinWidth="130"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
