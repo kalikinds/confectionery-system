@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>ConfectionerySystem.Tests</RootNamespace>
+    <AssemblyName>ConfectionerySystem.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!--
+    Тесты компилируют исходники моделей и сервисов приложения напрямую:
+    так логика проверяется без зависимости от WPF-приложения и без дублирования кода.
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\ConfectionerySystem\Models\**\*.cs" Link="App\Models\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\ConfectionerySystem\Services\CostCalculator.cs" Link="App\Services\CostCalculator.cs" />
+    <Compile Include="..\..\ConfectionerySystem\Services\SeedData.cs" Link="App\Services\SeedData.cs" />
+    <Compile Include="..\..\ConfectionerySystem\Services\DataService.cs" Link="App\Services\DataService.cs" />
+  </ItemGroup>
+
+</Project>
